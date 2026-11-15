@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('course_users', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('course_id')->constrained('courses')->cascadeOnDelete();
+
+            $table->date('enrollment_date');
+            $table->float('grade');
             $table->timestamps();
         });
     }
@@ -23,5 +28,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('course_users');
+
     }
 };

@@ -7,6 +7,8 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Models\Lecturer;
+use App\Models\CourseUser;
 
 class User extends Authenticatable
 {
@@ -45,5 +47,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function lecturer(){
+        return $this->hasone(Lecturer::class);
+    }
+
+    public function courseUsers(){
+        return $this->belongsToMany(CourseUser::class, 'course_users')
+        ->withPivot('enrollment_date','grade')
+        ->withTimestamps();
     }
 }

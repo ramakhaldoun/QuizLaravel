@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('lecturer_id')->constrained('lecturers')->cascadeOnDelete();
+            $table->string('course_code');
+            $table->string('title');
+            $table->integer('credit_hours');
+            $table->enum('semester', ['Spring', 'Summer','Fall'])->default('Fall');
             $table->timestamps();
         });
     }
